@@ -1,0 +1,89 @@
+## Experiment 5 – REST API Testing with Postman
+
+1. Open Docker Desktop and wait until it is running.
+
+2. Open CMD and execute:
+
+`docker pull anilkumarbh/abh-json:1.0`
+
+`docker rm -f devops-api`
+
+`docker run -d --name devops-api -p 4000:3000 anilkumarbh/abh-json:1.0`
+
+`docker ps`
+
+3. Open `http://localhost:4000/posts` in the browser and verify that the initial post with ID 1 is displayed.
+
+4. Open Postman and select API Client.
+
+5. Perform the following requests in order. For each request, select the HTTP method, enter the URL, add the body if required, and click Send. Add the corresponding script under Scripts → Post-response.
+
+**POST**
+
+URL: `http://localhost:4000/posts`
+
+Body (Body → raw → JSON):
+
+`{"title":"DevOps Lab Exam","body":"Testing POST via Docker","userId":1}`
+
+Script:
+
+`pm.test("Status 201", () => pm.response.to.have.status(201));`
+
+`pm.test("Check Title", () => pm.expect(pm.response.json().title).to.eql("DevOps Lab Exam"));`
+
+**GET**
+
+URL: `http://localhost:4000/posts`
+
+Script:
+
+`pm.test("Status 200", () => pm.response.to.have.status(200));`
+
+**GET**
+
+URL: `http://localhost:4000/posts/2`
+
+Script:
+
+`pm.test("Status 200", () => pm.response.to.have.status(200));`
+
+`pm.test("Check Title", () => pm.expect(pm.response.json().title).to.eql("DevOps Lab Exam"));`
+
+**PUT**
+
+URL: `http://localhost:4000/posts/2`
+
+Body (Body → raw → JSON):
+
+`{"title":"Updated Local Post","body":"Updated via PUT","userId":1}`
+
+Script:
+
+`pm.test("Status 200", () => pm.response.to.have.status(200));`
+
+`pm.test("Check Update", () => pm.expect(pm.response.json().title).to.eql("Updated Local Post"));`
+
+**DELETE**
+
+URL: `http://localhost:4000/posts/2`
+
+Script:
+
+`pm.test("Status 200", () => pm.response.to.have.status(200));`
+
+**GET (after DELETE)**
+
+URL: `http://localhost:4000/posts/2`
+
+Script:
+
+`pm.test("Status 404", () => pm.response.to.have.status(404));`
+
+6. Verify that all Postman tests display PASS.
+
+7. If the POST request returns an ID other than 2, use the returned ID in the subsequent GET, PUT and DELETE request URLs.
+
+8. After completing the experiment, remove the Docker container using CMD:
+
+`docker rm -f devops-api`

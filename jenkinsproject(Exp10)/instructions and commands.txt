@@ -1,0 +1,46 @@
+1. Open Docker Desktop and wait until it is running.
+
+2. Push the following three files (`Dockerfile`, `Jenkinsfile`, and `app.py`) to a GitHub repository.
+
+3. Open CMD and start the local Docker registry:
+
+`docker run -d -p 5000:5000 --restart=always --name local-registry registry:2`
+
+If the container already exists, execute:
+
+`docker start local-registry`
+
+4. Open Jenkins and click **New Item**.
+
+5. Enter a job name, select **Pipeline**, and click OK.
+
+6. Under Pipeline, configure:
+   - Definition: Pipeline script from SCM
+   - SCM: Git
+   - Repository URL: Your GitHub repository URL
+   - Branch: `*/main`
+   - Script Path: `Jenkinsfile`
+
+7. Click Apply → Save.
+
+8. Click **Build Now** to execute the pipeline.
+
+9. Open the build and check **Console Output**. Verify that it displays `Finished: SUCCESS`.
+
+10. Open the following URL in your browser to verify that the Docker image was pushed to the local registry:
+
+`http://localhost:5000/v2/abh-app/tags/list`
+
+11. Note the build number displayed in the registry tags.
+
+12. Open CMD and delete the pushed image. Replace `1` with your actual build number:
+
+`docker rmi localhost:5000/abh-app:1`
+
+13. Pull the image again from the registry:
+
+`docker pull localhost:5000/abh-app:1`
+
+14. Verify that the image is downloaded successfully.
+
+15. If Jenkins cannot connect to Docker, ensure Docker Desktop is running. Add the account running Jenkins to the `docker-users` group and restart the computer.

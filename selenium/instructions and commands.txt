@@ -1,0 +1,43 @@
+Experiment 3 – Selenium Login Testing Execution
+
+1. Open Eclipse IDE.
+
+2. Create a new Maven Project:
+   File → New → Maven Project.
+
+3. Select the maven-archetype-quickstart archetype and click Next.
+
+4. Enter the following details:
+   Group Id: com.vvce.lab
+   Artifact Id: selenium-demo
+
+5. Open pom.xml, add the Selenium dependency provided in the practical, save the file and update the Maven project:
+   Right-click project → Maven → Update Project.
+
+6. Create the LoginTest Java class in the package:
+   com.vvce.lab.selenium_demo
+   under src/main/java.
+
+7. Create the login.html file in the project root folder, next to pom.xml.
+
+8. Copy the respective program code into LoginTest.java and login.html.
+
+9. Save all files.
+
+10. Right-click LoginTest.java and select:
+    Run As → Java Application.
+
+11. Chrome will open automatically and perform the login tests.
+
+12. Observe the following:
+    - The page title is verified.
+    - Invalid credentials are entered and tested.
+    - Valid credentials are entered and tested.
+    - Chrome closes after completing the tests.
+
+13. Check the Eclipse console for three PASS messages:
+    - Page title verified.
+    - Invalid login verified.
+    - Valid login verified.
+
+14. The experiment is successfully executed when all three PASS messages appear in the console.

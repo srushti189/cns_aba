@@ -1,0 +1,57 @@
+Experiment 2 – Kubernetes Execution
+
+1. Open Docker Desktop and enable Kubernetes from Settings → Kubernetes. Wait until Kubernetes starts.
+
+2. Open CMD and check the Kubernetes nodes:
+kubectl get nodes
+
+3. Navigate to the project folder:
+cd Desktop\k8s-lab
+
+4. Build the Docker image:
+docker build -t kd .
+
+5. Run the Docker container:
+docker run -d --name kdtest -p 9092:8080 kd
+
+6. Open http://localhost:9092 in the browser and verify that the application is running.
+
+7. Deploy the application in Kubernetes:
+kubectl apply -f deployment.yml
+
+8. Check the deployment and pods:
+kubectl get deployments
+kubectl get pods
+
+9. Create the Kubernetes service:
+kubectl apply -f service.yml
+
+10. Open http://localhost:30089 in the browser.
+
+11. Scale the deployment to five replicas:
+kubectl scale deployment kd --replicas=5
+kubectl get pods
+
+12. Scale the deployment down to two replicas:
+kubectl scale deployment kd --replicas=2
+kubectl get pods
+
+13. Delete any one pod to test Kubernetes self-healing:
+kubectl delete pod POD_NAME
+
+Replace POD_NAME with an actual pod name.
+
+14. Verify that Kubernetes automatically creates a replacement pod:
+kubectl get pods
+
+15. Check the service endpoints and details:
+kubectl get endpoints kd
+kubectl describe service kd
+
+16. Delete the Kubernetes resources after completing the experiment:
+kubectl delete -f service.yml
+kubectl delete -f deployment.yml
+
+17. Remove the Docker container and image:
+docker rm -f kdtest
+docker rmi kd

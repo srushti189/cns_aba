@@ -1,0 +1,25 @@
+
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: kd
+
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: kd
+
+  template:
+    metadata:
+      labels:
+        app: kd
+
+    spec:
+      containers:
+        - name: kd
+          image: kd
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8080

@@ -1,0 +1,35 @@
+
+pipeline {
+    agent any
+
+    environment {
+        REGISTRY = "localhost:5000"
+        IMAGE_NAME = "abh-app"
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Build and Test') {
+            steps {
+                bat '"C:\\Users\\sukru\\AppData\\Local\\Programs\\Python\\Python312\\python.exe" app.py'
+            }
+        }
+
+        stage('Build Docker Image') {
+            steps {
+                bat 'docker build -t localhost:5000/abh-app:%BUILD_NUMBER% .'
+            }
+        }
+
+        stage('Push Image') {
+            steps {
+                bat 'docker push localhost:5000/abh-app:%BUILD_NUMBER%'
+            }
+        }
+    }
+}

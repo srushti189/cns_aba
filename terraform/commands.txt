@@ -1,0 +1,22 @@
+terraform init
+terraform fmt
+terraform validate
+terraform plan
+terraform apply
+
+verify
+
+http://localhost:8090
+
+check state
+
+terraform plan
+terraform apply
+terraform state list
+terraform show
+
+cleanup
+terraform destroy
+
+
+note:keep the docker desktop running
