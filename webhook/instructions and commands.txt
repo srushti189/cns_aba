@@ -1,0 +1,68 @@
+## Experiment 4 – GitHub Webhook with Jenkins (Complete Execution)
+
+1. Open Jenkins in your browser using `http://localhost:8080` and ensure Jenkins is running.
+
+2. Create a GitHub repository containing two files: `first.py` and `Jenkinsfile`.
+
+3. Push both files to GitHub using CMD:
+
+`git add .`
+
+`git commit -m "Add webhook files"`
+
+`git push origin main`
+
+4. Open Jenkins and click **New Item**.
+
+5. Enter the job name as `GitHub-Webhook`, select **Pipeline**, and click OK.
+
+6. Under **Build Triggers**, enable **GitHub hook trigger for GITScm polling**.
+
+7. Under **Pipeline**, configure the following:
+   - Definition: Pipeline script from SCM
+   - SCM: Git
+   - Repository URL: Your GitHub repository URL
+   - Branch: `*/main`
+   - Script Path: `Jenkinsfile`
+
+8. Click **Apply → Save**.
+
+9. Click **Build Now** once to execute the initial build. Open Console Output and verify that it finishes successfully.
+
+10. Open a new CMD window and start the Pinggy tunnel:
+
+`ssh -p 443 -R0:localhost:8080 a.pinggy.io`
+
+11. Type `yes` if prompted. Leave the password blank if requested. Copy the HTTPS URL displayed in CMD. Keep this terminal window open.
+
+12. Open your GitHub repository and navigate to **Settings → Webhooks → Add webhook**.
+
+13. Enter the following details:
+   - Payload URL: `https://YOUR_PINGGY_LINK/github-webhook/`
+   - Content type: `application/json`
+   - Secret: Leave empty
+   - Events: Select **Just the push event**.
+
+14. Click **Add webhook**.
+
+15. Open `first.py` in GitHub, click Edit and change the print statement to:
+
+`print("GitHub webhook successfully triggered Jenkins!")`
+
+16. Commit the changes to the `main` branch.
+
+17. Open Jenkins and verify that a new build starts automatically.
+
+18. Open the new build → **Console Output** and verify that it displays `Finished: SUCCESS`.
+
+19. To test again, make another change and push it using:
+
+`git add .`
+
+`git commit -m "Test automatic webhook"`
+
+`git push origin main`
+
+20. Verify that Jenkins automatically triggers another build.
+
+**Important:** Keep the Pinggy terminal open while testing. The free Pinggy URL expires after 60 minutes. If the URL changes, update the GitHub webhook Payload URL with the new link.
